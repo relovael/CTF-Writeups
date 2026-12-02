@@ -41,15 +41,15 @@ I opened `/assets`, saw directory listing enabled, and checked the static files 
 
 <img width="545" height="409" alt="image" src="https://github.com/user-attachments/assets/b7c4b697-0387-4cd0-8056-41b69f389f4d" />
 
-## 🎯 2. Initial Access & Ingredients
-
 ### 8. Accessing the Command Panel
 I logged in with the found credentials and reached the Command Panel on `/portal.php`.
 
-<img width="879" height="379" alt="image" src="https://github.com/user-attachments/assets/af187c99-1bc4-441a-9bc2-1cea9bde8c21" />
+<img width="558" height="137" alt="image" src="https://github.com/user-attachments/assets/92d41812-9d2b-4052-83ee-447e2de99be4" />
 
 ### 9. Listing Web Directory Files
 I ran `ls -la` in the Command Panel and listed the files in the web directory, including `Sup3rS3cretPickl3Ingred.txt` and `clue.txt`.
+
+<img width="879" height="379" alt="image" src="https://github.com/user-attachments/assets/af187c99-1bc4-441a-9bc2-1cea9bde8c21" />
 
 ### 10. Bypassing Command Filter & First Ingredient
 When trying to read the `.txt` files, I hit a command filter (`Command disabled to make it hard for future PICKLEEEEE RICCCCKKKK.`). Since `cat` was blocked, I ran `less Sup3rS3cretPickl3Ingred.txt` and got the first ingredient (`mr. meeseek hair`).
