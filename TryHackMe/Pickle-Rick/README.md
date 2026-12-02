@@ -41,51 +41,49 @@ I opened `/assets`, saw directory listing enabled, and checked the static files 
 
 <img width="545" height="409" alt="image" src="https://github.com/user-attachments/assets/b7c4b697-0387-4cd0-8056-41b69f389f4d" />
 
-### 8. Accessing the Command Panel
+### 7. Accessing the Command Panel
 I logged in with the found credentials and reached the Command Panel on `/portal.php`.
 
 <img width="558" height="137" alt="image" src="https://github.com/user-attachments/assets/92d41812-9d2b-4052-83ee-447e2de99be4" />
 
-### 9. Listing Web Directory Files
+### 8. Listing Web Directory Files
 I ran `ls -la` in the Command Panel and listed the files in the web directory, including `Sup3rS3cretPickl3Ingred.txt` and `clue.txt`.
 
 <img width="879" height="379" alt="image" src="https://github.com/user-attachments/assets/af187c99-1bc4-441a-9bc2-1cea9bde8c21" />
 
-### 10. Bypassing Command Filter & First Ingredient
+### 9. Bypassing Command Filter & First Ingredient
 When trying to read the `.txt` files, I hit a command filter (`Command disabled to make it hard for future PICKLEEEEE RICCCCKKKK.`). Since `cat` was blocked, I ran `less Sup3rS3cretPickl3Ingred.txt` and got the first ingredient (`mr. meeseek hair`).
 
 <img width="881" height="242" alt="image" src="https://github.com/user-attachments/assets/7142fd32-6cb5-44fe-8bf2-e12f3e1efc17" />
 
-### 11. Enumerating `/home`
+### 10. Enumerating `/home`
 I ran `ls /home` and saw user directories for `rick` and `ubuntu`.
 
 <img width="896" height="281" alt="image" src="https://github.com/user-attachments/assets/10a12923-8cf7-4999-ad42-03d193fd2a41" />
 
-### 12. Checking `/home/rick`
+### 11. Checking `/home/rick`
 I checked `/home/rick` with `less /home/rick` and saw `second ingredients`.
 
 <img width="874" height="253" alt="image" src="https://github.com/user-attachments/assets/a28d95f8-6284-49cd-be00-e395356eb6b2" />
 
-### 13. Second Ingredient
+### 12. Second Ingredient
 I escaped the space with `\` (`less /home/rick/second\ ingredients`) and retrieved the second ingredient (`1 jerry tear`).
 
 <img width="879" height="254" alt="image" src="https://github.com/user-attachments/assets/ecbfa10f-0357-4a4d-994a-053dcfab26a9" />
 
 ---
 
-## 🛡️ 3. Privilege Escalation & Final Ingredient
-
-### 14. Checking `sudo` Privileges
+### 13. Checking `sudo` Privileges
 I ran `sudo -l` to check current sudo privileges. I confirmed from `sudo -l` that the user can run all commands without a password (`(ALL) NOPASSWD: ALL`).
 
 <img width="913" height="306" alt="image" src="https://github.com/user-attachments/assets/d25bb228-c9d6-4860-81a1-2f8cb7ae33da" />
 
-### 15. Listing `/root`
+### 14. Listing `/root`
 I listed `/root` using `sudo ls -la /root` and found `3rd.txt`.
 
 <img width="933" height="372" alt="image" src="https://github.com/user-attachments/assets/17c60b63-ef4e-4bf0-b142-c373de8e175" />
 
-### 16. Third Ingredient
+### 15. Third Ingredient
 I ran `sudo less /root/3rd.txt` to read the third and final ingredient (`3rd ingredients: fleeb juice`).
 
 <img width="923" height="249" alt="image" src="https://github.com/user-attachments/assets/d4781f6d-6131-4b18-af75-d4bd53b85623" />
