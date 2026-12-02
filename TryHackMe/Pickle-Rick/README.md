@@ -31,12 +31,12 @@ I started directory fuzzing with `ffuf`, and `Progress` lines kept scrolling on 
 <img width="631" height="253" alt="image" src="https://github.com/user-attachments/assets/a80773be-5649-4b97-ad9d-91e1acdf0b1e" />
 
 
-### 6. Password Discovery in `robots.txt`
+### 5. Password Discovery in `robots.txt`
 I found `Wubbalubbadubdub` inside `robots.txt`.
 
-<img width="545" height="409" alt="image" src="https://github.com/user-attachments/assets/4bf5126a-3ed6-4ff8-81d8-580584a5dfd8" />
+<img width="142" height="44" alt="image" src="https://github.com/user-attachments/assets/6bcbea82-7c42-46ac-9a7d-ebb60b737b11" />
 
-### 7. Checking `/assets`
+### 6. Checking `/assets`
 I opened `/assets`, saw directory listing enabled, and checked the static files inside.
 
 <img width="558" height="137" alt="image" src="https://github.com/user-attachments/assets/3ee92dbd-276b-43db-91eb-1f6a94ad4522" />
