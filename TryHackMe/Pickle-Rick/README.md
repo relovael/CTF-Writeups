@@ -16,12 +16,10 @@ I ran an `nmap` scan to check open ports and running services.
 <img width="728" height="315" alt="1" src="https://github.com/user-attachments/assets/06fa1448-7f8e-4545-b198-eb434733a585" />
 
 ### 2. Initial SSH Check
-I tried connecting via SSH as `anonymous` and got a `Permission denied (publickey)` error.
+I tried connecting via SSH as `anonymous` and got a `Permission denied (publickey)` error.I ran `ssh-keygen -R 10.114.132.234` to remove the host entry from `known_hosts`. I tried SSH to the same IP again, confirmed the host fingerprint prompt, and got `Permission denied (publickey)` once more.
+
 
 <img width="466" height="317" alt="image" src="https://github.com/user-attachments/assets/0045d6f3-1e39-498d-8255-df124869e388" />
-
-### 3. Host Key Cleanup & Retry
-I ran `ssh-keygen -R 10.114.132.234` to remove the host entry from `known_hosts`. I tried SSH to the same IP again, confirmed the host fingerprint prompt, and got `Permission denied (publickey)` once more.
 
 <img width="633" height="259" alt="image" src="https://github.com/user-attachments/assets/54059398-5211-4f90-8ae5-055600765edc" />
 
