@@ -20,10 +20,10 @@ I tried connecting via SSH as `anonymous` and got a `Permission denied (publicke
 
 
 <img width="466" height="317" alt="image" src="https://github.com/user-attachments/assets/0045d6f3-1e39-498d-8255-df124869e388" />
+### 3. Username Discovery in Page Source
+I viewed the home page source code and found the username (`R1ckRul3s`) inside an HTML comment.
 
-### 3. Directory Fuzzing with `ffuf`
-I started directory fuzzing with `ffuf`, and `Progress` lines kept scrolling on the screen.
-
+<img width="963" height="440" alt="image" src="https://github.com/user-attachments/assets/e0eda6aa-afdd-409c-a796-99f4517de3ad" />
 <img width="633" height="259" alt="image" src="https://github.com/user-attachments/assets/54059398-5211-4f90-8ae5-055600765edc" />
 
 ### 4. Username Discovery in Page Source
@@ -31,6 +31,8 @@ I viewed the home page source code and found the username (`R1ckRul3s`) inside a
 
 <img width="963" height="440" alt="image" src="https://github.com/user-attachments/assets/e0eda6aa-afdd-409c-a796-99f4517de3ad" />
 
+### 3. Directory Fuzzing with `ffuf`
+I started directory fuzzing with `ffuf`, and `Progress` lines kept scrolling on the screen.
 <img width="142" height="44" alt="image" src="https://github.com/user-attachments/assets/bff22cce-d966-40d2-ab71-c9c66b30333e" />
 
 ### 6. Password Discovery in `robots.txt`
