@@ -18,8 +18,8 @@ I ran an `nmap` scan to check open ports and running services.
 ### 2. Initial SSH Check
 I tried connecting via SSH as `anonymous` and got a `Permission denied (publickey)` error.I ran `ssh-keygen -R 10.114.132.234` to remove the host entry from `known_hosts`. I tried SSH to the same IP again, confirmed the host fingerprint prompt, and got `Permission denied (publickey)` once more.
 
-
 <img width="466" height="317" alt="image" src="https://github.com/user-attachments/assets/0045d6f3-1e39-498d-8255-df124869e388" />
+
 ### 3. Username Discovery in Page Source
 I viewed the home page source code and found the username (`R1ckRul3s`) inside an HTML comment.
 
