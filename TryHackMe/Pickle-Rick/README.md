@@ -39,9 +39,7 @@ I found `Wubbalubbadubdub` inside `robots.txt`.
 ### 6. Checking `/assets`
 I opened `/assets`, saw directory listing enabled, and checked the static files inside.
 
-<img width="558" height="137" alt="image" src="https://github.com/user-attachments/assets/3ee92dbd-276b-43db-91eb-1f6a94ad4522" />
-
----
+<img width="545" height="409" alt="image" src="https://github.com/user-attachments/assets/b7c4b697-0387-4cd0-8056-41b69f389f4d" />
 
 ## 🎯 2. Initial Access & Ingredients
 
