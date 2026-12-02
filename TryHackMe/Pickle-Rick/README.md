@@ -22,6 +22,7 @@ I tried connecting via SSH as `anonymous` and got a `Permission denied (publicke
 
 
 ### 3. Username Discovery in Page Source
+
 I viewed the home page source code and found the username (`R1ckRul3s`) inside an HTML comment.
 
 <img width="963" height="440" alt="image" src="https://github.com/user-attachments/assets/e0eda6aa-afdd-409c-a796-99f4517de3ad" />
