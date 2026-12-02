@@ -16,23 +16,23 @@ I ran an `nmap` scan to check open ports and running services.
 <img width="728" height="315" alt="1" src="https://github.com/user-attachments/assets/06fa1448-7f8e-4545-b198-eb434733a585" />
 
 ### 2. Initial SSH Check
-I tried connecting via SSH as `anonymous` and got a `Permission denied (publickey)` error.I ran `ssh-keygen -R 10.114.132.234` to remove the host entry from `known_hosts`. I tried SSH to the same IP again, confirmed the host fingerprint prompt, and got `Permission denied (publickey)` once more.
-
+I tried connecting via SSH as `anonymous` and got a `Permission denied (publickey)` error.
 
 <img width="466" height="317" alt="image" src="https://github.com/user-attachments/assets/0045d6f3-1e39-498d-8255-df124869e388" />
-### 3. Username Discovery in Page Source
-I viewed the home page source code and found the username (`R1ckRul3s`) inside an HTML comment.
 
-<img width="963" height="440" alt="image" src="https://github.com/user-attachments/assets/e0eda6aa-afdd-409c-a796-99f4517de3ad" />
+### 3. Host Key Cleanup & Retry
+I ran `ssh-keygen -R 10.114.132.234` to remove the host entry from `known_hosts`. I tried SSH to the same IP again, confirmed the host fingerprint prompt, and got `Permission denied (publickey)` once more.
+
 <img width="633" height="259" alt="image" src="https://github.com/user-attachments/assets/54059398-5211-4f90-8ae5-055600765edc" />
 
-### 4. Username Discovery in Page Source
-I viewed the home page source code and found the username (`R1ckRul3s`) inside an HTML comment.
+### 4. Directory Fuzzing with `ffuf`
+I started directory fuzzing with `ffuf`, and `Progress` lines kept scrolling on the screen.
 
 <img width="963" height="440" alt="image" src="https://github.com/user-attachments/assets/e0eda6aa-afdd-409c-a796-99f4517de3ad" />
 
-### 3. Directory Fuzzing with `ffuf`
-I started directory fuzzing with `ffuf`, and `Progress` lines kept scrolling on the screen.
+### 5. Username Discovery in Page Source
+I viewed the home page source code and found the username (`R1ckRul3s`) inside an HTML comment.
+
 <img width="142" height="44" alt="image" src="https://github.com/user-attachments/assets/bff22cce-d966-40d2-ab71-c9c66b30333e" />
 
 ### 6. Password Discovery in `robots.txt`
@@ -107,3 +107,6 @@ I ran `sudo less /root/3rd.txt` to read the third and final ingredient (`3rd ing
 | **1st Ingredient** | `mr. meeseek hair` | `Sup3rS3cretPickl3Ingred.txt` |
 | **2nd Ingredient** | `1 jerry tear` | `/home/rick/second ingredients` |
 | **3rd Ingredient** | `fleeb juice` | `/root/3rd.txt` (via `sudo`) |
+```[cite: 1]
+
+Yapıştırdıktan sonra üstteki **Preview** sekmesinden sıralamayı kontrol edip **Commit changes** ile kaydedebilirsin.
