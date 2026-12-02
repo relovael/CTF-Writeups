@@ -86,7 +86,8 @@ I listed `/root` using `sudo ls -la /root` and found `3rd.txt`.
 ### 15. Third Ingredient
 I ran `sudo less /root/3rd.txt` to read the third and final ingredient (`3rd ingredients: fleeb juice`).
 
-<img width="923" height="249" alt="image" src="https://github.com/user-attachments/assets/d4781f6d-6131-4b18-af75-d4bd53b85623" />
+<img width="933" height="372" alt="image" src="https://github.com/user-attachments/assets/cb72d476-3478-4282-a676-9a3032481272" />
+
 
 ---
 
