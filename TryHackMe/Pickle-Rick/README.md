@@ -81,12 +81,12 @@ I ran `sudo -l` to check current sudo privileges. I confirmed from `sudo -l` tha
 ### 14. Listing `/root`
 I listed `/root` using `sudo ls -la /root` and found `3rd.txt`.
 
-<img width="933" height="372" alt="15" src="https://github.com/user-attachments/assets/ae5c2fd4-7f8c-40a4-ac9e-875b75b382a5" />
+<img width="933" height="372" alt="image" src="https://github.com/user-attachments/assets/cb72d476-3478-4282-a676-9a3032481272" />
 
 ### 15. Third Ingredient
 I ran `sudo less /root/3rd.txt` to read the third and final ingredient (`3rd ingredients: fleeb juice`).
 
-<img width="933" height="372" alt="image" src="https://github.com/user-attachments/assets/cb72d476-3478-4282-a676-9a3032481272" />
+<img width="923" height="249" alt="image" src="https://github.com/user-attachments/assets/b60ae0b7-a9ef-4678-a7fc-1a76a3d04ce6" />
 
 
 ---
