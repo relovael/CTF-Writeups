@@ -28,10 +28,10 @@ I viewed the home page source code and found the username (`R1ckRul3s`) inside a
 ### 4. Directory Fuzzing with `ffuf`
 I started directory fuzzing with `ffuf`, and `Progress` lines kept scrolling on the screen.
 
-<img width="142" height="44" alt="image" src="https://github.com/user-attachments/assets/bff22cce-d966-40d2-ab71-c9c66b30333e" />
-
+<img width="633" height="259" alt="image" src="https://github.com/user-attachments/assets/a963403a-8764-496b-b077-d40a9f747c13" />
 
 ### 4. Username Discovery in Page Source
+
 I viewed the home page source code and found the username (`R1ckRul3s`) inside an HTML comment.
 
 <img width="963" height="440" alt="image" src="https://github.com/user-attachments/assets/e0eda6aa-afdd-409c-a796-99f4517de3ad" />
