@@ -28,8 +28,7 @@ I viewed the home page source code and found the username (`R1ckRul3s`) inside a
 ### 4. Directory Fuzzing with `ffuf`
 I started directory fuzzing with `ffuf`, and `Progress` lines kept scrolling on the screen.
 
-<img width="633" height="259" alt="4" src="https://github.com/user-attachments/assets/6b22f86c-b14b-4510-aeed-b43af8b548b5" />
-
+<img width="631" height="253" alt="image" src="https://github.com/user-attachments/assets/a80773be-5649-4b97-ad9d-91e1acdf0b1e" />
 
 
 ### 6. Password Discovery in `robots.txt`
