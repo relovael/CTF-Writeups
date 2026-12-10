@@ -28,12 +28,12 @@ I checked `robots.txt` and found a `Disallow: /openemr-5_0_1_3` entry.
 ### 4. Identifying CMS Made Simple
 Navigating to `/simple` revealed an instance of **CMS Made Simple (version 2.2.8)**.
 
-*(Screenshot 4 — CMS Made Simple Footer & Version)*
+<img width="1494" height="711" alt="4" src="https://github.com/user-attachments/assets/bc3ca31d-aed2-4c30-8bf6-9cc9c942888b" />
 
 ### 5. Vulnerability Research (CVE-2019-9053)
 I researched vulnerabilities affecting CMS Made Simple `< 2.2.10` and identified **CVE-2019-9053**, an unauthenticated blind time-based SQL injection vulnerability in the `News` module (`m1_idlist` parameter).
 
-*(Screenshot 5 — CVE-2019-9053 Details)*
+<img width="965" height="603" alt="5" src="https://github.com/user-attachments/assets/5f2d345c-af8d-489f-88a4-e32d56d73e15" />
 
 ---
 
@@ -42,27 +42,27 @@ I researched vulnerabilities affecting CMS Made Simple `< 2.2.10` and identified
 ### 6. Running the SQL Injection Exploit
 I executed the public exploit (`46635.py`) against `http://10.114.182.217/simple` to extract database credentials via time-based SQL injection.
 
-*(Screenshot 6 — Running Exploit Script)*
+<img width="967" height="80" alt="6" src="https://github.com/user-attachments/assets/c70e5948-1806-479f-afa3-df711ad7d496" />
 
 ### 7. Dumping Credentials & Password Hash
 The exploit dumped the salt (`1dac0d92e9fa6bb2`), username (`mitch`), email (`admin@admin.com`), and password hash (`0c01f4468bd75d7a84c7eb73846e8d96`).
 
-*(Screenshot 7 — Dumped Salt, Username, Email & Hash)*
+<img width="549" height="134" alt="7" src="https://github.com/user-attachments/assets/1eebd5a7-dfb5-4bf2-ab7b-4e18a1b6a060" />
 
 ### 8. Cracking the Password Hash
 I used `hashcat` (`hashcat -m 20 -a 0 '0c01f4468bd75d7a84c7eb73846e8d96:1dac0d92e9fa6bb2' /usr/share/wordlists/rockyou.txt`) to crack the salted MD5 hash and recovered the plaintext password (`secret`).
 
-*(Screenshot 8 — Hashcat Cracked Password)*
+<img width="1069" height="87" alt="8" src="https://github.com/user-attachments/assets/59176a63-0e6b-453f-8d87-a493c2765e29" />
 
 ### 9. SSH Login
 I connected via SSH on port `2222` using the recovered credentials (`ssh mitch@10.114.182.217 -p 2222` with password `secret`).
 
-*(Screenshot 9 — SSH Authentication)*
+<img width="497" height="119" alt="9" src="https://github.com/user-attachments/assets/1d1d6376-9138-43fe-a96f-560190505090" />
 
 ### 10. Capturing the User Flag
 Once logged in as `mitch`, I read `user.txt` (`cat user.txt`) and retrieved the user flag (`G00d j0b, keep up!`).
 
-*(Screenshot 10 — Reading user.txt)*
+<img width="684" height="149" alt="10" src="https://github.com/user-attachments/assets/0582cb67-c6ec-4ab5-913a-b2ab34e35dbf" />
 
 ---
 
