@@ -68,11 +68,11 @@ Once logged in as `mitch`, I read `user.txt` (`cat user.txt`) and retrieved the 
 
 ## 🚀 3. Privilege Escalation
 
-### 11. Spawning a Root Shell via `vim`
+### 11. I checked `sudo` privileges using `sudo -l` and found that `mitch` can run `/usr/bin/vim` as `root` without a password (`(root) NOPASSWD: /usr/bin/vim`). I launched `sudo /usr/bin/vim` and escaped to an interactive shell using `:!/bin/sh` (`:!/bin/bash` also works) to elevate privileges to `root`.
 
 <img width="510" height="91" alt="11" src="https://github.com/user-attachments/assets/5bd0a588-c1fd-4c5e-8c1e-da4946fe95ab" />
 
-### 12. Capturing the Root Flag
+### 12. Inside the elevated shell, I verified root access with `whoami` (`root`), navigated into `/root`, listed the directory contents with `ls`, and read `root.txt` (`cat root.txt`) to retrieve the final flag (`W3ll d0n3. You made it!`).
 
 <img width="230" height="169" alt="12" src="https://github.com/user-attachments/assets/b647ccc5-2773-4a24-8765-32b02f6cca6b" />
 
