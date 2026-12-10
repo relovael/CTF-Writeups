@@ -11,19 +11,24 @@
 ## 🔍 1. Reconnaissance & Enumeration
 
 Ran a SYN service and version scan with Nmap to find open ports and services.
-![foto1](1.png)
+
+<img width="699" height="347" alt="1" src="https://github.com/user-attachments/assets/04aaee7f-70c8-4874-9f76-b660c201ea43" />
 
 Tested a direct SSH connection with the `anonymous` user.
-![foto2](2.png)
+
+<img width="607" height="363" alt="2" src="https://github.com/user-attachments/assets/b23cfdef-3987-4ad6-b633-c35972638594" />
 
 Checked the initial target response and available commands.
-![foto3](3.png)
+
+<img width="1914" height="434" alt="3" src="https://github.com/user-attachments/assets/27d8042f-cae6-4b6c-b7cf-0044ca3905d0" />
 
 Inspected `robots.txt` and found `fsocity.dic` and `key-1-of-3.txt`.
-![foto4](4.png)
+
+<img width="223" height="112" alt="4" src="https://github.com/user-attachments/assets/812c8f3b-7253-4e78-838c-012d86b993be" />
 
 Read the first key from `key-1-of-3.txt`.
-![foto5](5.png)
+
+<img width="302" height="75" alt="5" src="https://github.com/user-attachments/assets/57ef22fa-e383-41ab-bd06-37bc355a4c63" />
 
 ---
 
