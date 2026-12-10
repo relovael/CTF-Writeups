@@ -13,17 +13,17 @@
 ### 1. Port & Service Scan
 I ran an `nmap` scan (`nmap -sS -sV 10.114.182.217`) to identify open ports and running services, discovering HTTP (`Apache httpd 2.4.18`) on port `80` and SSH (`OpenSSH 7.2p2`) on port `2222`[cite: 14].
 
-*(Screenshot 1 — Nmap Scan)*
+<img width="908" height="287" alt="1" src="https://github.com/user-attachments/assets/60d8871b-c5a0-4211-8179-3564d60b4b8f" />
 
 ### 2. Directory Fuzzing with `ffuf`
 I performed directory brute-forcing on the web server using `ffuf -u http://10.114.182.217/FUZZ -w /usr/share/wordlists/dirb/common.txt`, uncovering `robots.txt` (`200`) and `/simple` (`301`)[cite: 15].
 
-*(Screenshot 2 — ffuf Directory Enumeration)*
+<img width="877" height="670" alt="2" src="https://github.com/user-attachments/assets/64b8026f-0de9-4b90-a9be-acc87618136b" />
 
 ### 3. Inspecting `robots.txt`
 I checked `robots.txt` and found a `Disallow: /openemr-5_0_1_3` entry[cite: 16].
 
-*(Screenshot 3 — robots.txt Contents)*
+<img width="649" height="515" alt="3" src="https://github.com/user-attachments/assets/34cfb606-2df3-4f51-8536-0b6c02a9b369" />
 
 ### 4. Identifying CMS Made Simple
 Navigating to `/simple` revealed an instance of **CMS Made Simple (version 2.2.8)**[cite: 17].
