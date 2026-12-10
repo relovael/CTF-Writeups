@@ -32,45 +32,56 @@ Accessed `key-1-of-3.txt` and retrieved the first flag (`073403c8a58a1f80d943455
 ## 📂 2. Wordlist Preparation
 
 Viewed extracted words collected from the target content.
-![foto6](6.png)
+
+<img width="529" height="815" alt="6" src="https://github.com/user-attachments/assets/5c450a74-e5dd-4293-be6e-46883923d10b" />
 
 Checked line, word, and byte counts of `mrrobot.txt` (858,160 lines) using `wc`.
-![foto9](9.png)
+
+<img width="569" height="75" alt="9" src="https://github.com/user-attachments/assets/2e5c3853-0057-463c-b400-2c2a19b65a61" />
 
 Deduplicated `mrrobot.txt` with `sort` and `uniq` into `mrrobot1.txt` (95K) and checked the output file size.
-![foto10](10.png)
+
+<img width="584" height="133" alt="10" src="https://github.com/user-attachments/assets/47836b2c-74a8-4c58-b7ad-cdf3062136d0" />
 
 ---
 
 ## 🔐 3. WordPress Enumeration & Login
 
 Opened the WordPress login page (`wp-login.php`).
-![foto7](7.png)
+
+<img width="549" height="615" alt="7" src="https://github.com/user-attachments/assets/88d031f5-90bc-4193-943f-110eeb1dc1ed" />
 
 Tested an invalid username on the login form and observed the `"Invalid username"` error response.
-![foto8](8.png)
+
+<img width="516" height="591" alt="8" src="https://github.com/user-attachments/assets/03aba391-1e76-4edb-a6f1-175aa5073882" />
 
 Filtered Burp Suite Intruder results to spot the valid username (`elliot`) among responses.
-![foto11](11.png)
+
+<img width="1423" height="387" alt="11" src="https://github.com/user-attachments/assets/b697113b-d7e8-44c0-962d-5e3e22204895" />
 
 Logged into the WordPress admin dashboard as `Elliot Alderson` (`WordPress 4.3.1`, `Twenty Fifteen` theme).
-![foto12](12.png)
+
+<img width="1920" height="655" alt="12" src="https://github.com/user-attachments/assets/b9d8c7fa-fb17-4243-81be-8f06f5ff50f8" />
 
 ---
 
 ## 🐚 4. Reverse Shell Access
 
 Attempted to upload `mrrobot.php` through WordPress media upload and hit a file type restriction.
-![foto13](13.jpg)
+
+<img width="1865" height="759" alt="13" src="https://github.com/user-attachments/assets/21a8f92a-6041-42cf-b02d-a753532cb65d" />
 
 Inserted PentestMonkey's PHP reverse shell configured with attacker IP (`192.168.133.108`) and port (`4444`) into `footer.php` via the theme editor.
-![foto14](14.png)
+
+<img width="1920" height="744" alt="14" src="https://github.com/user-attachments/assets/1950dc8a-a3ee-441f-9cc3-09322229e8bb" />
 
 Saved `footer.php` successfully (`File edited successfully.`).
-![foto15](15.png)
+
+<img width="1914" height="795" alt="15" src="https://github.com/user-attachments/assets/80ebe390-9350-4ed4-a998-48f4983f366a" />
 
 Caught a reverse shell on Netcat (`nc -lnvp 4444`) from the target running as `daemon`.
-![foto16](16.png)
+
+<img width="698" height="204" alt="16" src="https://github.com/user-attachments/assets/36479bec-0da2-4327-8174-107c3ee420d6" />
 
 ---
 
