@@ -88,24 +88,31 @@ Caught a reverse shell on Netcat (`nc -lnvp 4444`) from the target running as `d
 ## 🔑 5. User Pivot & Second Key
 
 Listed files inside `/home/robot` and found `key-2-of-3.txt` and `password.raw-md5`.
-![foto17](17.png)
+
+<img width="363" height="165" alt="17" src="https://github.com/user-attachments/assets/1a913872-34aa-4f05-92b9-5dc31a3c320a" />
 
 Checked `key-2-of-3.txt` (`Permission denied` as `daemon`) and read `robot`'s MD5 hash (`c3fcd3d76192e4007dfb496cca67e13b`) from `password.raw-md5`.
-![foto18](18.png)
+
+<img width="424" height="88" alt="18" src="https://github.com/user-attachments/assets/ee33c800-5446-4bd9-b18f-021ef8e48430" />
 
 Cracked the MD5 hash, switched to the `robot` user, and read `key-2-of-3.txt` (`822c73956184f694993bede3eb39f959`).
-![foto19](19.png)
+
+<img width="320" height="39" alt="19" src="https://github.com/user-attachments/assets/50beb88f-cd0a-44ed-a4f0-39bac8ba3248" />
 
 ---
 
 ## 🚀 6. Privilege Escalation & Final Key
 
 Searched for SUID binaries across the filesystem (`find / -perm -u=s -type f 2>/dev/null`) and found `/usr/local/bin/nmap`.
-![foto20](20.png)
+
+<img width="533" height="382" alt="20" src="https://github.com/user-attachments/assets/f60c037b-cc5c-4cfa-bdbd-679aa8e2e5da" />
 
 Used Nmap's interactive mode (`nmap --interactive` -> `!sh`) to escalate privileges to `root`.
-![foto21](21.png)
+
+<img width="509" height="120" alt="21" src="https://github.com/user-attachments/assets/befe8144-4918-4bed-ac7f-20eec525076b" />
 
 Read `key-3-of-3.txt` (`04787ddef27c3dee1ee161b21670b4e4`) with `root` privileges.
-![foto22](22.png)
+
+<img width="339" height="63" alt="22" src="https://github.com/user-attachments/assets/cdf778d5-ab54-49a9-893c-b60de3f51a54" />
+
 ```[cite: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 26, 29]
