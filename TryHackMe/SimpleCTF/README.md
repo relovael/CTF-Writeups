@@ -11,27 +11,27 @@
 ## 🔍 1. Reconnaissance & Enumeration
 
 ### 1. Port & Service Scan
-I ran an `nmap` scan (`nmap -sS -sV 10.114.182.217`) to identify open ports and running services, discovering HTTP (`Apache httpd 2.4.18`) on port `80` and SSH (`OpenSSH 7.2p2`) on port `2222`[cite: 14].
+I ran an `nmap` scan (`nmap -sS -sV 10.114.182.217`) to identify open ports and running services, discovering HTTP (`Apache httpd 2.4.18`) on port `80` and SSH (`OpenSSH 7.2p2`) on port `2222`.
 
 <img width="908" height="287" alt="1" src="https://github.com/user-attachments/assets/60d8871b-c5a0-4211-8179-3564d60b4b8f" />
 
 ### 2. Directory Fuzzing with `ffuf`
-I performed directory brute-forcing on the web server using `ffuf -u http://10.114.182.217/FUZZ -w /usr/share/wordlists/dirb/common.txt`, uncovering `robots.txt` (`200`) and `/simple` (`301`)[cite: 15].
+I performed directory brute-forcing on the web server using `ffuf -u http://10.114.182.217/FUZZ -w /usr/share/wordlists/dirb/common.txt`, uncovering `robots.txt` (`200`) and `/simple` (`301`).
 
 <img width="877" height="670" alt="2" src="https://github.com/user-attachments/assets/64b8026f-0de9-4b90-a9be-acc87618136b" />
 
 ### 3. Inspecting `robots.txt`
-I checked `robots.txt` and found a `Disallow: /openemr-5_0_1_3` entry[cite: 16].
+I checked `robots.txt` and found a `Disallow: /openemr-5_0_1_3` entry.
 
 <img width="649" height="515" alt="3" src="https://github.com/user-attachments/assets/34cfb606-2df3-4f51-8536-0b6c02a9b369" />
 
 ### 4. Identifying CMS Made Simple
-Navigating to `/simple` revealed an instance of **CMS Made Simple (version 2.2.8)**[cite: 17].
+Navigating to `/simple` revealed an instance of **CMS Made Simple (version 2.2.8)**.
 
 *(Screenshot 4 — CMS Made Simple Footer & Version)*
 
 ### 5. Vulnerability Research (CVE-2019-9053)
-I researched vulnerabilities affecting CMS Made Simple `< 2.2.10` and identified **CVE-2019-9053**, an unauthenticated blind time-based SQL injection vulnerability in the `News` module (`m1_idlist` parameter)[cite: 18].
+I researched vulnerabilities affecting CMS Made Simple `< 2.2.10` and identified **CVE-2019-9053**, an unauthenticated blind time-based SQL injection vulnerability in the `News` module (`m1_idlist` parameter).
 
 *(Screenshot 5 — CVE-2019-9053 Details)*
 
@@ -40,27 +40,27 @@ I researched vulnerabilities affecting CMS Made Simple `< 2.2.10` and identified
 ## 💥 2. Exploitation & Initial Access
 
 ### 6. Running the SQL Injection Exploit
-I executed the public exploit (`46635.py`) against `http://10.114.182.217/simple` to extract database credentials via time-based SQL injection[cite: 19].
+I executed the public exploit (`46635.py`) against `http://10.114.182.217/simple` to extract database credentials via time-based SQL injection.
 
 *(Screenshot 6 — Running Exploit Script)*
 
 ### 7. Dumping Credentials & Password Hash
-The exploit dumped the salt (`1dac0d92e9fa6bb2`), username (`mitch`), email (`admin@admin.com`), and password hash (`0c01f4468bd75d7a84c7eb73846e8d96`)[cite: 20].
+The exploit dumped the salt (`1dac0d92e9fa6bb2`), username (`mitch`), email (`admin@admin.com`), and password hash (`0c01f4468bd75d7a84c7eb73846e8d96`).
 
 *(Screenshot 7 — Dumped Salt, Username, Email & Hash)*
 
 ### 8. Cracking the Password Hash
-I used `hashcat` (`hashcat -m 20 -a 0 '0c01f4468bd75d7a84c7eb73846e8d96:1dac0d92e9fa6bb2' /usr/share/wordlists/rockyou.txt`) to crack the salted MD5 hash and recovered the plaintext password (`secret`)[cite: 21].
+I used `hashcat` (`hashcat -m 20 -a 0 '0c01f4468bd75d7a84c7eb73846e8d96:1dac0d92e9fa6bb2' /usr/share/wordlists/rockyou.txt`) to crack the salted MD5 hash and recovered the plaintext password (`secret`).
 
 *(Screenshot 8 — Hashcat Cracked Password)*
 
 ### 9. SSH Login
-I connected via SSH on port `2222` using the recovered credentials (`ssh mitch@10.114.182.217 -p 2222` with password `secret`)[cite: 22].
+I connected via SSH on port `2222` using the recovered credentials (`ssh mitch@10.114.182.217 -p 2222` with password `secret`).
 
 *(Screenshot 9 — SSH Authentication)*
 
 ### 10. Capturing the User Flag
-Once logged in as `mitch`, I read `user.txt` (`cat user.txt`) and retrieved the user flag (`G00d j0b, keep up!`)[cite: 23].
+Once logged in as `mitch`, I read `user.txt` (`cat user.txt`) and retrieved the user flag (`G00d j0b, keep up!`).
 
 *(Screenshot 10 — Reading user.txt)*
 
